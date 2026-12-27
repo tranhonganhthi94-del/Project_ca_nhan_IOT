@@ -1,0 +1,3596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1500</width>
+    <height>920</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>760</width>
+    <height>480</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SmartHome  |  HCM-UTE  |  Giám sát môi trường và điều khiển thiết bị</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="resources.qrc">
+    <normaloff>:/images/logo.webp</normaloff>:/images/logo.webp</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {font-family:&quot;Segoe UI&quot;, &quot;Inter&quot;, sans-serif; font-size:14px; color:#17263E;}
+QMainWindow, QScrollArea {border:none; background:#EAF2FB;}
+QWidget#canvas {background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #E6F1FE,stop:1 #F1F5FB);}
+QLabel {background:transparent; border:none;}
+QFrame#header, QFrame#chartTemperature, QFrame#chartHumidity, QFrame[objectName^=&quot;forecastCard&quot;] {border:1px solid #DFE8F3; border-radius:16px; background:white;}
+QFrame#homePanel {border-image:url(:/images/house.png) 0 0 0 0 stretch stretch;}
+QFrame[objectName^=&quot;deviceCard&quot;], QFrame[objectName^=&quot;sensorCard&quot;] {background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 rgba(255,255,255,155),stop:0.5 rgba(255,255,255,206),stop:1 rgba(255,255,255,145)); border:1px solid rgba(255,255,255,245);border-radius:16px;}
+QCheckBox {spacing:0; padding:0; border:none;}
+QCheckBox::indicator {image:url(:/icons/switch-off.svg); width:54px; height:30px;}
+QCheckBox::indicator:checked {image:url(:/icons/switch-on.svg);}
+QCheckBox#switchForecast::indicator {width:40px; height:23px;}
+QCheckBox:focus {border:1px solid #618AB7;border-radius:15px;}
+QPushButton {background:white; color:#344B67; font-weight:600; font-size:13px; border-radius:9px; border:1px solid #D9E2EE; padding:6px 10px;}
+QPushButton:hover {background:#F0F6FF; border:1px solid #A4C4EB;}
+QPushButton:focus {border:1px solid #649ADE;}
+QPushButton:disabled {color:#7F93AD; background:#F1F5F9;}
+QPushButton#chooseDate {background:#EFF6FF; color:#135AAE; border:1px solid #C9DBF4; font-size:14px; padding:4px 6px;}
+QPushButton#chooseDate:hover {background:#DFECFF;}
+QPushButton#hour {background:#1565C0;color:white;font-size:14px;padding:1px 7px;}
+QPushButton#hour:hover {background:#1053A8;}
+QPushButton#live {background:#E8F8F2; color:#046548; border:1px solid #AEE4D0; padding:5px 7px;}
+QPushButton#live:hover {background:#D6F6E9;}
+QPushButton#refresh, QPushButton#resetZoom,QPushButton#gasSettings {background:transparent; border:none; padding:3px;}
+QPushButton#refresh:hover,QPushButton#resetZoom:hover,QPushButton#gasSettings:hover {background:#DFECFF;}
+QFrame#ranges {background:#E3EAF3;border-radius:10px;}
+QFrame#ranges QPushButton {background:transparent;border:none;border-radius:7px;padding:4px 7px;}
+QFrame#ranges QPushButton:hover {background:#F4F7FC;}
+QFrame#ranges QPushButton:checked {background:white;color:#1559AF;}
+QScrollBar:vertical {width:9px; background:#F1F5F9;}
+QScrollBar::handle:vertical {background:#C5D1DF; border-radius:4px; min-height:32px;}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {height:0px;}
+QToolTip {color:white; background:#18243A; border:none; padding:6px;}</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="windowLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QScrollArea" name="scroll">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="canvas">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1337</width>
+         <height>731</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="dashboardLayout" stretch="0,1,0,0">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="sizeConstraint">
+         <enum>QLayout::SetMinimumSize</enum>
+        </property>
+        <property name="leftMargin">
+         <number>20</number>
+        </property>
+        <property name="topMargin">
+         <number>18</number>
+        </property>
+        <property name="rightMargin">
+         <number>20</number>
+        </property>
+        <property name="bottomMargin">
+         <number>12</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="header">
+          <layout class="QGridLayout" name="headerGrid" columnstretch="1,0">
+           <property name="leftMargin">
+            <number>18</number>
+           </property>
+           <property name="topMargin">
+            <number>14</number>
+           </property>
+           <property name="rightMargin">
+            <number>18</number>
+           </property>
+           <property name="bottomMargin">
+            <number>16</number>
+           </property>
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QFrame" name="brand">
+             <layout class="QHBoxLayout" name="branding">
+              <property name="spacing">
+               <number>16</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="logoSchool">
+                <property name="minimumSize">
+                 <size>
+                  <width>262</width>
+                  <height>52</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>262</width>
+                  <height>52</height>
+                 </size>
+                </property>
+                <property name="pixmap">
+                 <pixmap resource="resources.qrc">:/images/brand.png</pixmap>
+                </property>
+                <property name="scaledContents">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="separator">
+                <property name="minimumSize">
+                 <size>
+                  <width>1</width>
+                  <height>48</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>1</width>
+                  <height>48</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">background:#D6E3F2;</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="title">
+                <property name="styleSheet">
+                 <string notr="true">font-size:22px; font-weight:700; color:#0E1D36; </string>
+                </property>
+                <property name="text">
+                 <string>Hệ thống điều khiển thiết bị và giám sát
+môi trường tích hợp AI dự đoán thời tiết</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="brandSpace">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>1</width>
+                  <height>1</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QFrame" name="timePanel">
+             <layout class="QHBoxLayout" name="timeLayout">
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <spacer name="infoSpace">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>1</width>
+                  <height>1</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="clockLayout">
+                <property name="spacing">
+                 <number>3</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="clock">
+                  <property name="minimumSize">
+                   <size>
+                    <width>92</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">font-size:20px; font-weight:700; color:#14243C; </string>
+                  </property>
+                  <property name="text">
+                   <string>09:49:18</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="todayDate">
+                  <property name="styleSheet">
+                   <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                  </property>
+                  <property name="text">
+                   <string>25/12/2026</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="cityLayout">
+                <property name="spacing">
+                 <number>5</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="locationRow">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="mapIcon">
+                    <property name="minimumSize">
+                     <size>
+                      <width>16</width>
+                      <height>16</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16</width>
+                      <height>16</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/map.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="city">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:14px; font-weight:600; color:#294667; </string>
+                    </property>
+                    <property name="text">
+                     <string>TP. Hồ Chí Minh</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QLabel" name="apiState">
+                  <property name="minimumSize">
+                   <size>
+                    <width>128</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                  <property name="styleSheet">
+                   <string notr="true">font-size:12px; font-weight:600; color:#145BA6; background:#E7F0FE; border-radius:10px; padding:3px 9px;</string>
+                  </property>
+                  <property name="text">
+                   <string>Xem trước</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QPushButton" name="chooseDate">
+                <property name="minimumSize">
+                 <size>
+                  <width>142</width>
+                  <height>38</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>142</width>
+                  <height>38</height>
+                 </size>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="toolTip">
+                 <string>Chọn ngày xem dữ liệu</string>
+                </property>
+                <property name="accessibleName">
+                 <string>Chọn ngày xem dữ liệu</string>
+                </property>
+                <property name="text">
+                 <string> 25/12/2026</string>
+                </property>
+                <property name="icon">
+                 <iconset resource="resources.qrc">
+                  <normaloff>:/icons/calendar-color.svg</normaloff>:/icons/calendar-color.svg</iconset>
+                </property>
+                <property name="iconSize">
+                 <size>
+                  <width>17</width>
+                  <height>17</height>
+                 </size>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="hour">
+                <property name="minimumSize">
+                 <size>
+                  <width>104</width>
+                  <height>38</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>104</width>
+                  <height>38</height>
+                 </size>
+                </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
+                <property name="toolTip">
+                 <string>Chọn giờ trong ngày</string>
+                </property>
+                <property name="accessibleName">
+                 <string>Chọn giờ trong ngày</string>
+                </property>
+                <property name="text">
+                 <string>Bây giờ  ▾</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QGridLayout" name="bodyGrid" columnstretch="46,54">
+          <property name="spacing">
+           <number>14</number>
+          </property>
+          <item row="0" column="0">
+           <widget class="QFrame" name="homePanel">
+            <layout class="QGridLayout" name="homeGrid" rowstretch="0,1" columnstretch="1,1">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>14</number>
+             </property>
+             <item row="0" column="0">
+              <layout class="QHBoxLayout" name="deviceSection">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="deviceHeadingIcon">
+                 <property name="minimumSize">
+                  <size>
+                   <width>19</width>
+                   <height>19</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>19</width>
+                   <height>19</height>
+                  </size>
+                 </property>
+                 <property name="pixmap">
+                  <pixmap resource="resources.qrc">:/icons/device-color.svg</pixmap>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="deviceHeading">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>16777215</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">font-size:14px; font-weight:700; color:#294667; </string>
+                 </property>
+                 <property name="text">
+                  <string>ĐIỀU KHIỂN THIẾT BỊ</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="deviceHeadingSpace">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>1</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="sensorSection">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="sensorHeadingIcon">
+                 <property name="minimumSize">
+                  <size>
+                   <width>19</width>
+                   <height>19</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>19</width>
+                   <height>19</height>
+                  </size>
+                 </property>
+                 <property name="pixmap">
+                  <pixmap resource="resources.qrc">:/icons/sensor-color.svg</pixmap>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="sensorHeading">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>16777215</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">font-size:14px; font-weight:700; color:#294667; </string>
+                 </property>
+                 <property name="text">
+                  <string>THÔNG SỐ MÔI TRƯỜNG</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="sensorHeadingSpace">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>1</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <layout class="QVBoxLayout" name="deviceColumn" stretch="1,1,1,1">
+               <property name="spacing">
+                <number>14</number>
+               </property>
+               <item>
+                <widget class="QFrame" name="deviceCardFan">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>80</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowFan">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>18</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>9</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>9</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconFan">
+                    <property name="minimumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#F0F4F9;border-radius:19px;padding:12px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/fan.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsFan">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperFan">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="nameFan">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:17px; font-weight:600; color:#10233D; </string>
+                      </property>
+                      <property name="text">
+                       <string>Quạt điện</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stateFan">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:14px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>Tắt</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="lowerFan">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="gapFan">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QCheckBox" name="switchFan">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>Bật hoặc tắt quạt điện mô phỏng</string>
+                    </property>
+                    <property name="accessibleName">
+                     <string>Bật hoặc tắt quạt điện</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="deviceCardLight">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>80</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowLight">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>18</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>9</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>9</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconLight">
+                    <property name="minimumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#F0F4F9;border-radius:19px;padding:12px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/light.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsLight">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperLight">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="nameLight">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:17px; font-weight:600; color:#10233D; </string>
+                      </property>
+                      <property name="text">
+                       <string>Đèn</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stateLight">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:14px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>Tắt</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="lowerLight">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="gapLight">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QCheckBox" name="switchLight">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>Bật hoặc tắt đèn mô phỏng</string>
+                    </property>
+                    <property name="accessibleName">
+                     <string>Bật hoặc tắt đèn</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="deviceCardAc">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>80</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowAc">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>18</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>9</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>9</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconAc">
+                    <property name="minimumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#F0F4F9;border-radius:19px;padding:12px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/ac.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsAc">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperAc">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="nameAc">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:17px; font-weight:600; color:#10233D; </string>
+                      </property>
+                      <property name="text">
+                       <string>Máy lạnh</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stateAc">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:14px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>Tắt</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="lowerAc">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="gapAc">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QCheckBox" name="switchAc">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>Bật hoặc tắt máy lạnh mô phỏng</string>
+                    </property>
+                    <property name="accessibleName">
+                     <string>Bật hoặc tắt máy lạnh</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="deviceCardTV">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>80</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowTV">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>18</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>9</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>16</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>9</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconTV">
+                    <property name="minimumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>60</width>
+                      <height>60</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#F0F4F9;border-radius:19px;padding:12px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/tv.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsTV">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperTV">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="nameTV">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:17px; font-weight:600; color:#10233D; </string>
+                      </property>
+                      <property name="text">
+                       <string>TV</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="stateTV">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:14px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>Tắt</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <spacer name="lowerTV">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <spacer name="gapTV">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QCheckBox" name="switchTV">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>Bật hoặc tắt TV mô phỏng</string>
+                    </property>
+                    <property name="accessibleName">
+                     <string>Bật hoặc tắt TV</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="1">
+              <layout class="QVBoxLayout" name="sensorColumn" stretch="1,1,1">
+               <property name="spacing">
+                <number>14</number>
+               </property>
+               <item>
+                <widget class="QFrame" name="sensorCardTemperature">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>96</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowTemperature">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>17</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>7</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconTemperature">
+                    <property name="minimumSize">
+                     <size>
+                      <width>56</width>
+                      <height>56</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>56</width>
+                      <height>56</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#FFF0E5;border-radius:18px;padding:11px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsTemperature">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperTemperature">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="headingTemperature">
+                      <property name="spacing">
+                       <number>4</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="nameTemperature">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:16px; font-weight:600; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>Nhiệt độ</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="gapTemperature">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="valueRowTemperature">
+                      <property name="spacing">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="valueTemperature">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:34px; font-weight:700; color:#0D203A; </string>
+                        </property>
+                        <property name="text">
+                         <string>30.7</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="unitTemperature">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:19px; font-weight:600; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>°C</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="valueSpaceTemperature">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="noteRowTemperature">
+                      <property name="spacing">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="noteIconTemperature">
+                        <property name="minimumSize">
+                         <size>
+                          <width>14</width>
+                          <height>14</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>14</width>
+                          <height>14</height>
+                         </size>
+                        </property>
+                        <property name="pixmap">
+                         <pixmap resource="resources.qrc">:/icons/clock.svg</pixmap>
+                        </property>
+                        <property name="scaledContents">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="noteTemperature">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:13px; font-weight:400; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>25/12/2026  •  09:45</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="noteSpaceTemperature">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <spacer name="lowerTemperature">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="sensorCardHumidity">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>96</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowHumidity">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>17</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>7</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconHumidity">
+                    <property name="minimumSize">
+                     <size>
+                      <width>56</width>
+                      <height>56</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>56</width>
+                      <height>56</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#E4F5FF;border-radius:18px;padding:11px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsHumidity">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperHumidity">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="headingHumidity">
+                      <property name="spacing">
+                       <number>4</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="nameHumidity">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:16px; font-weight:600; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>Độ ẩm</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="gapHumidity">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="valueRowHumidity">
+                      <property name="spacing">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="valueHumidity">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:34px; font-weight:700; color:#0D203A; </string>
+                        </property>
+                        <property name="text">
+                         <string>61.0</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="unitHumidity">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:19px; font-weight:600; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>%</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="valueSpaceHumidity">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="noteRowHumidity">
+                      <property name="spacing">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="noteIconHumidity">
+                        <property name="minimumSize">
+                         <size>
+                          <width>14</width>
+                          <height>14</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>14</width>
+                          <height>14</height>
+                         </size>
+                        </property>
+                        <property name="pixmap">
+                         <pixmap resource="resources.qrc">:/icons/clock.svg</pixmap>
+                        </property>
+                        <property name="scaledContents">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="noteHumidity">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:13px; font-weight:400; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>25/12/2026  •  09:45</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="noteSpaceHumidity">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <spacer name="lowerHumidity">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QFrame" name="sensorCardGas">
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>96</height>
+                  </size>
+                 </property>
+                 <layout class="QHBoxLayout" name="rowGas">
+                  <property name="spacing">
+                   <number>14</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>17</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>7</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>8</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="iconGas">
+                    <property name="minimumSize">
+                     <size>
+                      <width>56</width>
+                      <height>56</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>56</width>
+                      <height>56</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">background:#DCF8F3;border-radius:18px;padding:11px;</string>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/gas-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QVBoxLayout" name="labelsGas">
+                    <property name="spacing">
+                     <number>5</number>
+                    </property>
+                    <item>
+                     <spacer name="upperGas">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="headingGas">
+                      <property name="spacing">
+                       <number>4</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="nameGas">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:16px; font-weight:600; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>Khí gas</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="gapGas">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                      <item>
+                       <widget class="QPushButton" name="gasSettings">
+                        <property name="minimumSize">
+                         <size>
+                          <width>26</width>
+                          <height>24</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>26</width>
+                          <height>24</height>
+                         </size>
+                        </property>
+                        <property name="cursor">
+                         <cursorShape>PointingHandCursor</cursorShape>
+                        </property>
+                        <property name="toolTip">
+                         <string>Đặt ngưỡng gas mô phỏng</string>
+                        </property>
+                        <property name="accessibleName">
+                         <string>Đặt ngưỡng gas mô phỏng</string>
+                        </property>
+                        <property name="text">
+                         <string/>
+                        </property>
+                        <property name="icon">
+                         <iconset resource="resources.qrc">
+                          <normaloff>:/icons/settings.svg</normaloff>:/icons/settings.svg</iconset>
+                        </property>
+                        <property name="iconSize">
+                         <size>
+                          <width>17</width>
+                          <height>17</height>
+                         </size>
+                        </property>
+                       </widget>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="valueRowGas">
+                      <property name="spacing">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="valueGas">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:34px; font-weight:700; color:#0D203A; </string>
+                        </property>
+                        <property name="text">
+                         <string>334</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="unitGas">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:19px; font-weight:600; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>ppm</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="valueSpaceGas">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <layout class="QHBoxLayout" name="noteRowGas">
+                      <property name="spacing">
+                       <number>5</number>
+                      </property>
+                      <item>
+                       <widget class="QLabel" name="noteIconGas">
+                        <property name="minimumSize">
+                         <size>
+                          <width>14</width>
+                          <height>14</height>
+                         </size>
+                        </property>
+                        <property name="maximumSize">
+                         <size>
+                          <width>14</width>
+                          <height>14</height>
+                         </size>
+                        </property>
+                        <property name="pixmap">
+                         <pixmap resource="resources.qrc">:/icons/chip.svg</pixmap>
+                        </property>
+                        <property name="scaledContents">
+                         <bool>true</bool>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <widget class="QLabel" name="noteGas">
+                        <property name="styleSheet">
+                         <string notr="true">font-size:13px; font-weight:400; color:#485D76; </string>
+                        </property>
+                        <property name="text">
+                         <string>Dữ liệu mô phỏng</string>
+                        </property>
+                       </widget>
+                      </item>
+                      <item>
+                       <spacer name="noteSpaceGas">
+                        <property name="orientation">
+                         <enum>Qt::Horizontal</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                         <size>
+                          <width>1</width>
+                          <height>1</height>
+                         </size>
+                        </property>
+                       </spacer>
+                      </item>
+                     </layout>
+                    </item>
+                    <item>
+                     <spacer name="lowerGas">
+                      <property name="orientation">
+                       <enum>Qt::Vertical</enum>
+                      </property>
+                      <property name="sizeHint" stdset="0">
+                       <size>
+                        <width>1</width>
+                        <height>1</height>
+                       </size>
+                      </property>
+                     </spacer>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QFrame" name="historyPanel">
+            <layout class="QVBoxLayout" name="historyLayout" stretch="0,1,1">
+             <property name="spacing">
+              <number>14</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="chartControls">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QPushButton" name="live">
+                 <property name="minimumSize">
+                  <size>
+                   <width>123</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>123</width>
+                   <height>32</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="toolTip">
+                  <string>Cập nhật ngay (F5)</string>
+                 </property>
+                 <property name="accessibleName">
+                  <string>Cập nhật ngay (F5)</string>
+                 </property>
+                 <property name="text">
+                  <string> Làm mới</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="resources.qrc">
+                   <normaloff>:/icons/refresh-color.svg</normaloff>:/icons/refresh-color.svg</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>17</width>
+                   <height>17</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="refresh">
+                 <property name="minimumSize">
+                  <size>
+                   <width>28</width>
+                   <height>29</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>28</width>
+                   <height>29</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="toolTip">
+                  <string>Tải lại dữ liệu (F5)</string>
+                 </property>
+                 <property name="accessibleName">
+                  <string>Tải lại dữ liệu (F5)</string>
+                 </property>
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="resources.qrc">
+                   <normaloff>:/icons/refresh.svg</normaloff>:/icons/refresh.svg</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>17</width>
+                   <height>17</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <spacer name="beforeRanges">
+                 <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                 </property>
+                 <property name="sizeHint" stdset="0">
+                  <size>
+                   <width>1</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                </spacer>
+               </item>
+               <item>
+                <widget class="QFrame" name="ranges">
+                 <layout class="QHBoxLayout" name="rangeLayout">
+                  <property name="spacing">
+                   <number>2</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>3</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>3</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>3</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <widget class="QPushButton" name="rangeDay">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>Từ 00:00 đến mốc đã chọn</string>
+                    </property>
+                    <property name="text">
+                     <string>Trong ngày</string>
+                    </property>
+                    <property name="checkable">
+                     <bool>true</bool>
+                    </property>
+                    <property name="checked">
+                     <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="range6h">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>6 giờ trước mốc đã chọn</string>
+                    </property>
+                    <property name="text">
+                     <string>6h</string>
+                    </property>
+                    <property name="checkable">
+                     <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="range12h">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>12 giờ trước mốc đã chọn</string>
+                    </property>
+                    <property name="text">
+                     <string>12h</string>
+                    </property>
+                    <property name="checkable">
+                     <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="range24h">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>24 giờ trước mốc đã chọn</string>
+                    </property>
+                    <property name="text">
+                     <string>24h</string>
+                    </property>
+                    <property name="checkable">
+                     <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="range7d">
+                    <property name="cursor">
+                     <cursorShape>PointingHandCursor</cursorShape>
+                    </property>
+                    <property name="toolTip">
+                     <string>7 ngày trước mốc đã chọn</string>
+                    </property>
+                    <property name="text">
+                     <string>7 ngày</string>
+                    </property>
+                    <property name="checkable">
+                     <bool>true</bool>
+                    </property>
+                    <property name="autoExclusive">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="resetZoom">
+                 <property name="minimumSize">
+                  <size>
+                   <width>28</width>
+                   <height>28</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>28</width>
+                   <height>28</height>
+                  </size>
+                 </property>
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="toolTip">
+                  <string>Đặt lại thu phóng</string>
+                 </property>
+                 <property name="accessibleName">
+                  <string>Đặt lại thu phóng</string>
+                 </property>
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="resources.qrc">
+                   <normaloff>:/icons/reset.svg</normaloff>:/icons/reset.svg</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>17</width>
+                   <height>17</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="forecastLabel">
+                 <property name="styleSheet">
+                  <string notr="true">font-size:13px; font-weight:600; color:#673DB7; </string>
+                 </property>
+                 <property name="text">
+                  <string>Dự báo AI</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QCheckBox" name="switchForecast">
+                 <property name="cursor">
+                  <cursorShape>PointingHandCursor</cursorShape>
+                 </property>
+                 <property name="toolTip">
+                  <string>Hiện hoặc ẩn đường dự báo 6 giờ trên đồ thị</string>
+                 </property>
+                 <property name="accessibleName">
+                  <string>Hiện đường dự báo trên hai đồ thị</string>
+                 </property>
+                 <property name="checked">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QFrame" name="chartTemperature">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>145</height>
+                </size>
+               </property>
+               <layout class="QVBoxLayout" name="chartLayoutTemperature" stretch="0,1">
+                <property name="spacing">
+                 <number>5</number>
+                </property>
+                <property name="leftMargin">
+                 <number>17</number>
+                </property>
+                <property name="topMargin">
+                 <number>13</number>
+                </property>
+                <property name="rightMargin">
+                 <number>16</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>8</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="chartHeadingTemperature">
+                  <property name="spacing">
+                   <number>10</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="chartTitleTemperature">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#11223E; </string>
+                    </property>
+                    <property name="text">
+                     <string>Biến thiên nhiệt độ (°C)</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="chartSpaceTemperature">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="chartStatsTemperature">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>Min 25.5    TB 27.1    Max 30.7</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="APILayoutTemperature">
+                    <property name="spacing">
+                     <number>4</number>
+                    </property>
+                    <item>
+                     <widget class="QFrame" name="APILineTemperature">
+                      <property name="minimumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border-top: 2px solid #F97316;</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="APILabelTemperature">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>API</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="AILayoutTemperature">
+                    <property name="spacing">
+                     <number>4</number>
+                    </property>
+                    <item>
+                     <widget class="QFrame" name="AILineTemperature">
+                      <property name="minimumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border-top: 2px dashed #8454E9;</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="AILabelTemperature">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>AI</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QLabel" name="previewTemperature">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>85</height>
+                   </size>
+                  </property>
+                  <property name="toolTip">
+                   <string>Hình xem trước trong Designer. Khi chạy, PyQtGraph vẽ dữ liệu theo ngày đã chọn.</string>
+                  </property>
+                  <property name="pixmap">
+                   <pixmap resource="resources.qrc">:/preview/temperature.png</pixmap>
+                  </property>
+                  <property name="scaledContents">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFrame" name="chartHumidity">
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>145</height>
+                </size>
+               </property>
+               <layout class="QVBoxLayout" name="chartLayoutHumidity" stretch="0,1">
+                <property name="spacing">
+                 <number>5</number>
+                </property>
+                <property name="leftMargin">
+                 <number>17</number>
+                </property>
+                <property name="topMargin">
+                 <number>13</number>
+                </property>
+                <property name="rightMargin">
+                 <number>16</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>8</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="chartHeadingHumidity">
+                  <property name="spacing">
+                   <number>10</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="chartTitleHumidity">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#11223E; </string>
+                    </property>
+                    <property name="text">
+                     <string>Biến thiên độ ẩm (%)</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="chartSpaceHumidity">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="chartStatsHumidity">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>Min 61.0    TB 81.8    Max 93.0</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="APILayoutHumidity">
+                    <property name="spacing">
+                     <number>4</number>
+                    </property>
+                    <item>
+                     <widget class="QFrame" name="APILineHumidity">
+                      <property name="minimumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border-top: 2px solid #0EA5E9;</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="APILabelHumidity">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>API</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="AILayoutHumidity">
+                    <property name="spacing">
+                     <number>4</number>
+                    </property>
+                    <item>
+                     <widget class="QFrame" name="AILineHumidity">
+                      <property name="minimumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="maximumSize">
+                       <size>
+                        <width>21</width>
+                        <height>3</height>
+                       </size>
+                      </property>
+                      <property name="styleSheet">
+                       <string notr="true">border-top: 2px dashed #8454E9;</string>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QLabel" name="AILabelHumidity">
+                      <property name="styleSheet">
+                       <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+                      </property>
+                      <property name="text">
+                       <string>AI</string>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="QLabel" name="previewHumidity">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Ignored" vsizetype="Ignored">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>85</height>
+                   </size>
+                  </property>
+                  <property name="toolTip">
+                   <string>Hình xem trước trong Designer. Khi chạy, PyQtGraph vẽ dữ liệu theo ngày đã chọn.</string>
+                  </property>
+                  <property name="pixmap">
+                   <pixmap resource="resources.qrc">:/preview/humidity.png</pixmap>
+                  </property>
+                  <property name="scaledContents">
+                   <bool>true</bool>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QFrame" name="forecast">
+          <layout class="QVBoxLayout" name="forecastLayout">
+           <property name="spacing">
+            <number>8</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="forecastTop">
+             <property name="spacing">
+              <number>9</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="forecastIcon">
+               <property name="minimumSize">
+                <size>
+                 <width>22</width>
+                 <height>22</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>22</width>
+                 <height>22</height>
+                </size>
+               </property>
+               <property name="pixmap">
+                <pixmap resource="resources.qrc">:/icons/spark-color.svg</pixmap>
+               </property>
+               <property name="scaledContents">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="forecastHeading">
+               <property name="styleSheet">
+                <string notr="true">font-size:15px; font-weight:700; color:#53339F; </string>
+               </property>
+               <property name="text">
+                <string>DỰ BÁO AI TRONG 6 GIỜ TIẾP THEO</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="forecastTitleSpace">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>1</width>
+                 <height>1</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="modelLayout" columnstretch="0,0,0,0,1">
+             <property name="spacing">
+              <number>14</number>
+             </property>
+             <item row="0" column="0">
+              <widget class="QLabel" name="model">
+               <property name="styleSheet">
+                <string notr="true">font-size:14px; font-weight:600; color:#142239; </string>
+               </property>
+               <property name="text">
+                <string>Random Forest</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLabel" name="modelState">
+               <property name="styleSheet">
+                <string notr="true">font-size:12px; font-weight:600; color:#057858; background:#E4FBF3;padding:3px 8px;border-radius:8px;</string>
+               </property>
+               <property name="text">
+                <string>Xem trước</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QLabel" name="modelTime">
+               <property name="styleSheet">
+                <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+               </property>
+               <property name="text">
+                <string>Mốc dự báo  25/12/2026  •  09:00</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="3">
+              <widget class="QLabel" name="modelErrors">
+               <property name="styleSheet">
+                <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+               </property>
+               <property name="text">
+                <string>MAE nhiệt độ  0.80 °C     •     MAE độ ẩm  4.66 điểm %</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="4">
+              <widget class="QFrame" name="afterForecast">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QGridLayout" name="forecastGrid" columnstretch="1,1,1,1,1,1">
+             <property name="spacing">
+              <number>12</number>
+             </property>
+             <item row="0" column="0">
+              <widget class="QFrame" name="forecastCard1">
+               <layout class="QVBoxLayout" name="forecastLayout1">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>11</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>13</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastTop1">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="timeForecast1">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:700; color:#152338; </string>
+                    </property>
+                    <property name="text">
+                     <string>10:00</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="dateForecast1">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>25/12</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="fcGap1">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="offsetForecast1">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:600; color:#673DB7; background:#F1EBFF;border-radius:7px;padding:2px 6px;</string>
+                    </property>
+                    <property name="text">
+                     <string>+1h</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastValues1">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="fcTemperatureIcon1">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcTemperature1">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>30.8 °C</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="numbersSpace1">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidityIcon1">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidity1">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>63.5 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QFrame" name="forecastCard2">
+               <layout class="QVBoxLayout" name="forecastLayout2">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>11</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>13</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastTop2">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="timeForecast2">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:700; color:#152338; </string>
+                    </property>
+                    <property name="text">
+                     <string>11:00</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="dateForecast2">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>25/12</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="fcGap2">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="offsetForecast2">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:600; color:#673DB7; background:#F1EBFF;border-radius:7px;padding:2px 6px;</string>
+                    </property>
+                    <property name="text">
+                     <string>+2h</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastValues2">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="fcTemperatureIcon2">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcTemperature2">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>31.9 °C</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="numbersSpace2">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidityIcon2">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidity2">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>58.4 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QFrame" name="forecastCard3">
+               <layout class="QVBoxLayout" name="forecastLayout3">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>11</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>13</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastTop3">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="timeForecast3">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:700; color:#152338; </string>
+                    </property>
+                    <property name="text">
+                     <string>12:00</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="dateForecast3">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>25/12</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="fcGap3">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="offsetForecast3">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:600; color:#673DB7; background:#F1EBFF;border-radius:7px;padding:2px 6px;</string>
+                    </property>
+                    <property name="text">
+                     <string>+3h</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastValues3">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="fcTemperatureIcon3">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcTemperature3">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>32.8 °C</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="numbersSpace3">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidityIcon3">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidity3">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>54.3 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item row="0" column="3">
+              <widget class="QFrame" name="forecastCard4">
+               <layout class="QVBoxLayout" name="forecastLayout4">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>11</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>13</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastTop4">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="timeForecast4">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:700; color:#152338; </string>
+                    </property>
+                    <property name="text">
+                     <string>13:00</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="dateForecast4">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>25/12</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="fcGap4">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="offsetForecast4">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:600; color:#673DB7; background:#F1EBFF;border-radius:7px;padding:2px 6px;</string>
+                    </property>
+                    <property name="text">
+                     <string>+4h</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastValues4">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="fcTemperatureIcon4">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcTemperature4">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>33.1 °C</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="numbersSpace4">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidityIcon4">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidity4">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>51.8 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item row="0" column="4">
+              <widget class="QFrame" name="forecastCard5">
+               <layout class="QVBoxLayout" name="forecastLayout5">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>11</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>13</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastTop5">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="timeForecast5">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:700; color:#152338; </string>
+                    </property>
+                    <property name="text">
+                     <string>14:00</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="dateForecast5">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>25/12</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="fcGap5">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="offsetForecast5">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:600; color:#673DB7; background:#F1EBFF;border-radius:7px;padding:2px 6px;</string>
+                    </property>
+                    <property name="text">
+                     <string>+5h</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastValues5">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="fcTemperatureIcon5">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcTemperature5">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>33.1 °C</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="numbersSpace5">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidityIcon5">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidity5">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>51.6 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item row="0" column="5">
+              <widget class="QFrame" name="forecastCard6">
+               <layout class="QVBoxLayout" name="forecastLayout6">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <property name="leftMargin">
+                 <number>14</number>
+                </property>
+                <property name="topMargin">
+                 <number>11</number>
+                </property>
+                <property name="rightMargin">
+                 <number>14</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>13</number>
+                </property>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastTop6">
+                  <property name="spacing">
+                   <number>6</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="timeForecast6">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:700; color:#152338; </string>
+                    </property>
+                    <property name="text">
+                     <string>15:00</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="dateForecast6">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:500; color:#485D76; </string>
+                    </property>
+                    <property name="text">
+                     <string>25/12</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="fcGap6">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="offsetForecast6">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:12px; font-weight:600; color:#673DB7; background:#F1EBFF;border-radius:7px;padding:2px 6px;</string>
+                    </property>
+                    <property name="text">
+                     <string>+6h</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="forecastValues6">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="fcTemperatureIcon6">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/temperature-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcTemperature6">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>32.8 °C</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <spacer name="numbersSpace6">
+                    <property name="orientation">
+                     <enum>Qt::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>1</width>
+                      <height>1</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidityIcon6">
+                    <property name="minimumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>18</width>
+                      <height>18</height>
+                     </size>
+                    </property>
+                    <property name="pixmap">
+                     <pixmap resource="resources.qrc">:/icons/humidity-color.svg</pixmap>
+                    </property>
+                    <property name="scaledContents">
+                     <bool>true</bool>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="fcHumidity6">
+                    <property name="styleSheet">
+                     <string notr="true">font-size:16px; font-weight:600; color:#17283C; </string>
+                    </property>
+                    <property name="text">
+                     <string>52.7 %</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+               </layout>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="footer">
+          <property name="spacing">
+           <number>7</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="cloudIcon">
+            <property name="minimumSize">
+             <size>
+              <width>17</width>
+              <height>17</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>17</width>
+              <height>17</height>
+             </size>
+            </property>
+            <property name="pixmap">
+             <pixmap resource="resources.qrc">:/icons/cloud.svg</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="source">
+            <property name="styleSheet">
+             <string notr="true">font-size:13px; font-weight:600; color:#485D76; </string>
+            </property>
+            <property name="text">
+             <string>&lt;a href=&quot;https://open-meteo.com/&quot; style=&quot;color:#475569;text-decoration:none&quot;&gt;Open-Meteo&lt;/a&gt;</string>
+            </property>
+            <property name="openExternalLinks">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="sync">
+            <property name="styleSheet">
+             <string notr="true">font-size:13px; font-weight:400; color:#485D76; </string>
+            </property>
+            <property name="text">
+             <string>  •  Xem trước trong Qt Designer</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="zone">
+            <property name="styleSheet">
+             <string notr="true">font-size:13px; font-weight:400; color:#485D76; </string>
+            </property>
+            <property name="text">
+             <string>  •  Giờ Việt Nam (UTC+7)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="footerGap">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>1</width>
+              <height>1</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="chipIcon">
+            <property name="minimumSize">
+             <size>
+              <width>16</width>
+              <height>16</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16</width>
+              <height>16</height>
+             </size>
+            </property>
+            <property name="pixmap">
+             <pixmap resource="resources.qrc">:/icons/chip.svg</pixmap>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="deviceMode">
+            <property name="styleSheet">
+             <string notr="true">font-size:13px; font-weight:500; color:#485D76; </string>
+            </property>
+            <property name="text">
+             <string>Thiết bị mô phỏng</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

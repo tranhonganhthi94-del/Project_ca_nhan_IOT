@@ -1,0 +1,40 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="icons/ac.svg">assets/icons/ac.svg</file>
+    <file alias="icons/calendar-color.svg">assets/icons/calendar-color.svg</file>
+    <file alias="icons/calendar.svg">assets/icons/calendar.svg</file>
+    <file alias="icons/chart.svg">assets/icons/chart.svg</file>
+    <file alias="icons/chip.svg">assets/icons/chip.svg</file>
+    <file alias="icons/clock.svg">assets/icons/clock.svg</file>
+    <file alias="icons/cloud.svg">assets/icons/cloud.svg</file>
+    <file alias="icons/device-color.svg">assets/icons/device-color.svg</file>
+    <file alias="icons/device.svg">assets/icons/device.svg</file>
+    <file alias="icons/down.svg">assets/icons/down.svg</file>
+    <file alias="icons/fan.svg">assets/icons/fan.svg</file>
+    <file alias="icons/gas-color.svg">assets/icons/gas-color.svg</file>
+    <file alias="icons/gas.svg">assets/icons/gas.svg</file>
+    <file alias="icons/humidity-color.svg">assets/icons/humidity-color.svg</file>
+    <file alias="icons/humidity.svg">assets/icons/humidity.svg</file>
+    <file alias="icons/light.svg">assets/icons/light.svg</file>
+    <file alias="icons/map.svg">assets/icons/map.svg</file>
+    <file alias="icons/refresh-color.svg">assets/icons/refresh-color.svg</file>
+    <file alias="icons/refresh.svg">assets/icons/refresh.svg</file>
+    <file alias="icons/reset.svg">assets/icons/reset.svg</file>
+    <file alias="icons/sensor-color.svg">assets/icons/sensor-color.svg</file>
+    <file alias="icons/sensor.svg">assets/icons/sensor.svg</file>
+    <file alias="icons/settings.svg">assets/icons/settings.svg</file>
+    <file alias="icons/spark-color.svg">assets/icons/spark-color.svg</file>
+    <file alias="icons/spark.svg">assets/icons/spark.svg</file>
+    <file alias="icons/switch-off.svg">assets/icons/switch-off.svg</file>
+    <file alias="icons/switch-on.svg">assets/icons/switch-on.svg</file>
+    <file alias="icons/temperature-color.svg">assets/icons/temperature-color.svg</file>
+    <file alias="icons/temperature.svg">assets/icons/temperature.svg</file>
+    <file alias="icons/tv.svg">assets/icons/tv.svg</file>
+    <file alias="icons/warning.svg">assets/icons/warning.svg</file>
+    <file alias="images/brand.png">assets/images/brand.png</file>
+    <file alias="images/house.png">assets/images/house.png</file>
+    <file alias="images/logo.webp">assets/images/logo.webp</file>
+    <file alias="preview/humidity.png">assets/preview/humidity.png</file>
+    <file alias="preview/temperature.png">assets/preview/temperature.png</file>
+  </qresource>
+</RCC>

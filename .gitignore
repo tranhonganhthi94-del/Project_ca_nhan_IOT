@@ -1,0 +1,10 @@
+.venv/
+.designer/
+__pycache__/
+*.pyc
+*.pyproject.user*
+*.ui.autosave
+.ruff_cache/
+.pytest_cache/
+.vscode/
+.idea/
